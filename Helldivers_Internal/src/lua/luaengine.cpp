@@ -1,7 +1,5 @@
 #include "luaengine.h"
 
-#define pop(L,n) lua::settop(L, -(n)-1)
-
 void lua::init()
 {
 	try
@@ -27,6 +25,7 @@ void lua::init()
 		pushvalue = reinterpret_cast<lua_pushvalue_t>(GetFunction("lua_pushvalue"));
 		newthread = reinterpret_cast<lua_newthread_t>(GetFunction("lua_newthread"));
 		luaL_ref = reinterpret_cast<luaL_ref_t>(GetFunction("luaL_ref"));
+		tocfunction = reinterpret_cast<lua_tocfunction_t>(GetFunction("lua_tocfunction"));
 	}
 	catch (const std::exception& error)
 	{
@@ -102,8 +101,6 @@ int lua::Wait(lua_State* L)
 	return 0;
 }
 
-
-
 void lua::PushClosures(lua_State* L)
 {
 	lua::pushcclosure(L, Print, 0);
@@ -111,6 +108,9 @@ void lua::PushClosures(lua_State* L)
 
 	lua::pushcclosure(L, Wait, 0);
 	lua::setfield(L, LUA_GLOBALSINDEX, "wait");
+
+	lua::pushcclosure(L, HookFunction, 0);
+	lua::setfield(L, LUA_GLOBALSINDEX, "hook_function");
 }
 
 void* lua::GetFunction(const char* procName) 
@@ -124,4 +124,27 @@ void* lua::GetFunction(const char* procName)
 		throw std::runtime_error(procName);
 
 	return func;
+}
+
+int lua::HookFunction(lua_State* L)
+{
+	lua_CFunction target = tocfunction(L, 1);
+	if (!target)
+	{
+		std::cout << "[!] argument 1 must be a C function" << std::endl;
+		return -1;
+	}
+		
+	if (gettype(L, 2) != LUA_TFUNCTION)
+	{
+		std::cout << "[!] argument 2 must be a lua function" << std::endl;
+	}
+		
+	pushvalue(L, 2);
+	int hook = luaL_ref(L, LUA_REGISTRYINDEX);
+
+	std::cout << target << std::endl;
+	std::cout << hook << std::endl;
+
+	return 0;
 }

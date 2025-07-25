@@ -9,6 +9,8 @@
 #include "../../dependencies/luaJIT/lauxlib.h"
 #include "../../dependencies/luaJIT/luaconf.h"
 
+#define pop(L,n) lua::settop(L, -(n)-1)
+
 namespace lua
 {
 	inline bool Intialized = false;
@@ -34,6 +36,7 @@ namespace lua
 	using lua_pushvalue_t = void(__cdecl*)(lua_State* L, int idx);
 	using lua_newthread_t = lua_State*(__cdecl*)(lua_State* L);
 	using luaL_ref_t = int(__cdecl*)(lua_State* L, int index);
+	using lua_tocfunction_t = lua_CFunction(__cdecl*)(lua_State* L, int index);
 
 	inline luaL_newstate_t new_state = nullptr;
 	inline luaL_loadstring_t load_string = nullptr;
@@ -56,10 +59,11 @@ namespace lua
 	inline lua_pushvalue_t pushvalue = nullptr;
 	inline lua_newthread_t newthread = nullptr;
 	inline luaL_ref_t luaL_ref = nullptr;
+	inline lua_tocfunction_t tocfunction = nullptr; 
 
 	void init();
-	void ListGlobalFuncs(lua_State* L);
 	void* GetFunction(const char* procName);
+	int HookFunction(lua_State* L);
 	void Execute(lua_State* L, const char* script);
 
 	int Print(lua_State* L);

@@ -43,19 +43,18 @@ void hooks::EnableHooks()
     if (MH_Initialize())
         std::cout << "[!] MH_init failed" << std::endl;
     lua::init();
+
     auto status = MH_CreateHook(
         lua::pcall,
         &hooks::pcall,
         reinterpret_cast<void**>(&pcalloriginal)
     );
-    /*auto status = MH_CreateHook(
-        lua::loadbuffer,
-        &hooks::loadbuffer,
-        reinterpret_cast<void**>(&loadbufferoriginal)
-    );*/
+    std::cout << "[+] created hook" << std::endl;
+
     if (status != MH_OK)
         std::cout << "[!] MH_CreateHook failed: " << std::hex << status << std::endl;
 
     if (MH_EnableHook(MH_ALL_HOOKS))
         std::cout << "[!] MH_EnableHook failed" << std::endl;
+    std::cout << "[+] enabled hooks" << std::endl;
 }

@@ -18,7 +18,16 @@ void console()
     lua_State* L = hooks::get_game_state();
 
     std::string script = script::load();
+    
+    /*lua::getfield(L, LUA_GLOBALSINDEX, "stingray");
+    lua::getfield(L, -1, "Application");
+    lua::getfield(L, -1, "quit");
+    void* quitfunction = lua::tocfunction(L, -1);
+
+    pop(L, 3);*/
+
     lua::Execute(L, script.c_str());
+
 CLOSE:
     return;
 }

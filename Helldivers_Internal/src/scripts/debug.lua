@@ -1,24 +1,38 @@
 local app = stingray.Application
-local world = app.main_world()
 local TransformComponent = stingray.TransformComponent
 local Matrix4x4 = stingray.Matrix4x4
 local EntityManager = stingray.EntityManager
 local Unit = stingray.Unit
-local component = EntityManager.data_component(world)
-local transform = EntityManager.transform_component(world)
 local IdString64 = stingray.IdString64
+local Level = stingray.Level 
+local world = app.main_world()
+local Script = stingray.Script
+
+local data_component = EntityManager.data_component(world)
 
 local function hide_all_units()
     local units = world:units()
+    local num_valid_units = 0
+
     for i = 1, #units do
         local unit = units[i]
-        local name_hash = Unit.name_hash(unit)
-        
-        if Unit.alive(unit) then 
-            Unit.debug_draw_all_jiggle_bones(unit)
+
+        if unit ~= nil and Unit.alive(unit) then
+            local name_hash = Unit.name_hash(unit)
+
+            if Unit.has_node(unit, "head") then
+                --local node_index = Unit.node(unit, "head")
+                print(i, name_hash)
+                num_valid_units = num_valid_units + 1
+            end
+            --Unit.set_unit_visibility(unit, true)
         end
     end
+    print(num_valid_units)
 end
 
-hide_all_units()
+hook_function(app.quit, function()
+    print("hello")
+end)
+
 return true
