@@ -19,14 +19,14 @@ void console()
 
     std::string script = script::load();
     
-    /*lua::getfield(L, LUA_GLOBALSINDEX, "stingray");
-    lua::getfield(L, -1, "Application");
-    lua::getfield(L, -1, "quit");
-    void* quitfunction = lua::tocfunction(L, -1);
+    /*stingray::getfield(L, LUA_GLOBALSINDEX, "stingray");
+    stingray::getfield(L, -1, "Application");
+    stingray::getfield(L, -1, "quit");
+    void* quitfunction = stingray::tocfunction(L, -1);
 
     pop(L, 3);*/
 
-    lua::Execute(L, script.c_str());
+    stingray::Execute(L, script.c_str());
 
 CLOSE:
     return;

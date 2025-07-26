@@ -5,6 +5,8 @@ C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\dependencies
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\dependencies\minhook\MinHook\trampoline.c;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\trampoline.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\dllmain.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\dllmain.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\entry.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\entry.obj
+C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\enviroment\enviroment.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\enviroment.obj
+C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\enviroment\detour.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\detour.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\helper\script.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\script.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\lua\hooks.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\hooks.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\lua\luaengine.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\luaengine.obj

@@ -154,6 +154,8 @@
     <ClCompile Include="dependencies\minhook\MinHook\trampoline.c" />
     <ClCompile Include="src\dllmain.cpp" />
     <ClCompile Include="src\entry.cpp" />
+    <ClCompile Include="src\enviroment\enviroment.cpp" />
+    <ClCompile Include="src\enviroment\detour.cpp" />
     <ClCompile Include="src\helper\script.cpp" />
     <ClCompile Include="src\lua\hooks.cpp" />
     <ClCompile Include="src\lua\luaengine.cpp" />
@@ -169,6 +171,8 @@
     <ClInclude Include="dependencies\minhook\MinHook\MinHook.h" />
     <ClInclude Include="dependencies\minhook\MinHook\trampoline.h" />
     <ClInclude Include="src\entry.h" />
+    <ClInclude Include="src\enviroment\enviroment.h" />
+    <ClInclude Include="src\enviroment\detour.h" />
     <ClInclude Include="src\helper\script.h" />
     <ClInclude Include="src\lua\hooks.h" />
     <ClInclude Include="src\lua\luaengine.h" />

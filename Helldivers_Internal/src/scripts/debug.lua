@@ -31,8 +31,14 @@ local function hide_all_units()
     print(num_valid_units)
 end
 
-hook_function(app.quit, function()
-    print("hello")
+local function getscript()
+    local info = debug.getinfo(1, "S")
+    print(info.source)
+end
+
+local original_main_world = hook_function(app.main_world, function()
+    print("main_world called")
+    return original_main_world()
 end)
 
 return true
