@@ -2,9 +2,14 @@
 #include "lua/luaengine.h"
 #include "lua/hooks.h"
 #include "helper/script.h"
+#include "syscalls/ntapi.h"
 
 #include "../dependencies/minhook/Hook.h"
 
+void test()
+{
+    std::cout << "testing" << std::endl;
+}
 void console()
 {
     AllocConsole();
@@ -18,17 +23,23 @@ void console()
     lua_State* L = hooks::get_game_state();
 
     std::string script = script::load();
-    
-    /*stingray::getfield(L, LUA_GLOBALSINDEX, "stingray");
-    stingray::getfield(L, -1, "Application");
-    stingray::getfield(L, -1, "quit");
-    void* quitfunction = stingray::tocfunction(L, -1);
 
-    pop(L, 3);*/
+    //stingray::Execute(L, script.c_str());
+    //LARGE_INTEGER systemTime; 
+    NtCreateThreadEx = syscall.Bind<pNtCreateThreadEx>("NtCreateThreadEx");
+    HANDLE hThread;
+    HANDLE hProcess = GetCurrentProcess();
+    NTSTATUS status = NtCreateThreadEx( 
+        &hThread,
+        THREAD_ALL_ACCESS,
+        NULL,
+        hProcess,
+        &test,
+        NULL,
+        0,
+        0, 0, 0,
+        NULL);
 
-    stingray::Execute(L, script.c_str());
-
-CLOSE:
     return;
 }
 

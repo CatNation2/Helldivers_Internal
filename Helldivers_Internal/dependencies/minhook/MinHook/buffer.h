@@ -35,6 +35,8 @@
 #define MEMORY_SLOT_SIZE 32
 #endif
 
+#include "../../../src/syscalls/ntapi.h"
+
 VOID   InitializeBuffer( VOID );
 VOID   UninitializeBuffer( VOID );
 LPVOID AllocateBuffer( LPVOID pOrigin );

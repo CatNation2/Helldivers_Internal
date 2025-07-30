@@ -1,11 +1,16 @@
 #include "detour.h"
 
+int testhook(lua_State* L)
+{
+    return 0;
+}
 
 lua_CFunction detour::HookCFunction(lua_State* L, lua_CFunction target, int hook_ref_index)
 {
     HookedFuncInfo* info = new HookedFuncInfo();
     info->ref = hook_ref_index;
     info->name = "testing";
+    void* g_original = nullptr;
 
     void* JMPADDR = CreateDetour(info);
     if (!JMPADDR)
@@ -14,23 +19,29 @@ lua_CFunction detour::HookCFunction(lua_State* L, lua_CFunction target, int hook
         return nullptr;
     }
 
-    if (MH_CreateHook((void*)target, JMPADDR, (void**)&info->g_original) != MH_OK)
+    if (MH_CreateHook((void*)target, &testhook, &g_original) != MH_OK)
     {
         std::cout << "[!] MH_CreateHook JMPADDR failed" << std::endl;
         return nullptr;
     }
 
+    DWORD dwProtect;
+    VirtualProtect(target, sizeof(target), PAGE_EXECUTE_READWRITE, &dwProtect);
+
     auto status = MH_EnableHook((void*)target);
     if (status != MH_OK)
     {
         std::cout << "[!] MH_EnableHook JMPADDR: " << status << std::endl;
+        DWORD oldProtect;
+
         MEMORY_BASIC_INFORMATION mbi = { 0 };
         VirtualQuery((LPCVOID)target, &mbi, sizeof(mbi));
-        std::cout << "Target function memory protection: " << mbi.Protect << std::endl;
+
+        std::cout << "target CFunction PAGE_PROTECT: " << mbi.Protect << std::endl;
         return nullptr;
     }
 
-    return info->g_original;
+    return (lua_CFunction)g_original;
 }
 
 int detour::HookDispatcher(lua_State* L, HookedFuncInfo* info)

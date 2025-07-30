@@ -54,6 +54,7 @@
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.props" />
   </ImportGroup>
   <ImportGroup Label="Shared">
   </ImportGroup>
@@ -114,7 +115,6 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_DEBUG;HELLDIVERSINTERNAL_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
@@ -132,7 +132,6 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>NDEBUG;HELLDIVERSINTERNAL_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
@@ -147,11 +146,11 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="dependencies\minhook\MinHook\buffer.c" />
+    <ClCompile Include="dependencies\minhook\MinHook\buffer.cpp" />
     <ClCompile Include="dependencies\minhook\MinHook\hde\hde32.c" />
     <ClCompile Include="dependencies\minhook\MinHook\hde\hde64.c" />
-    <ClCompile Include="dependencies\minhook\MinHook\hook.c" />
-    <ClCompile Include="dependencies\minhook\MinHook\trampoline.c" />
+    <ClCompile Include="dependencies\minhook\MinHook\hook.cpp" />
+    <ClCompile Include="dependencies\minhook\MinHook\trampoline.cpp" />
     <ClCompile Include="src\dllmain.cpp" />
     <ClCompile Include="src\entry.cpp" />
     <ClCompile Include="src\enviroment\enviroment.cpp" />
@@ -159,6 +158,9 @@
     <ClCompile Include="src\helper\script.cpp" />
     <ClCompile Include="src\lua\hooks.cpp" />
     <ClCompile Include="src\lua\luaengine.cpp" />
+    <ClCompile Include="src\syscalls\disk\read.cpp" />
+    <ClCompile Include="src\syscalls\ntapi.cpp" />
+    <ClCompile Include="src\syscalls\ntsys\syscall.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="dependencies\minhook\Hook.h" />
@@ -176,11 +178,21 @@
     <ClInclude Include="src\helper\script.h" />
     <ClInclude Include="src\lua\hooks.h" />
     <ClInclude Include="src\lua\luaengine.h" />
+    <ClInclude Include="src\syscalls\ntapi.h" />
+    <ClInclude Include="src\syscalls\disk\read.h" />
+    <ClInclude Include="src\syscalls\ntsys\syscall.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="src\scripts\debug.lua" />
   </ItemGroup>
+  <ItemGroup>
+    <MASM Include="src\syscalls\ntsys\ntsyscall.asm">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
+    </MASM>
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets" />
   </ImportGroup>
 </Project>

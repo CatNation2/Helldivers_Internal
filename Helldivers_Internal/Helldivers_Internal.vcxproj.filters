@@ -30,13 +30,13 @@
     <ClCompile Include="dependencies\minhook\MinHook\hde\hde64.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="dependencies\minhook\MinHook\buffer.c">
+    <ClCompile Include="dependencies\minhook\MinHook\buffer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="dependencies\minhook\MinHook\hook.c">
+    <ClCompile Include="dependencies\minhook\MinHook\hook.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="dependencies\minhook\MinHook\trampoline.c">
+    <ClCompile Include="dependencies\minhook\MinHook\trampoline.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\lua\hooks.cpp">
@@ -49,6 +49,15 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\enviroment\detour.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\syscalls\disk\read.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\syscalls\ntsys\syscall.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\syscalls\ntapi.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -98,8 +107,22 @@
     <ClInclude Include="src\enviroment\detour.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\syscalls\disk\read.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\syscalls\ntapi.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\syscalls\ntsys\syscall.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="src\scripts\debug.lua" />
+  </ItemGroup>
+  <ItemGroup>
+    <MASM Include="src\syscalls\ntsys\ntsyscall.asm">
+      <Filter>Source Files</Filter>
+    </MASM>
   </ItemGroup>
 </Project>
