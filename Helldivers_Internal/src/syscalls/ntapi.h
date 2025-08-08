@@ -82,12 +82,5 @@ extern "C" {
     }
 #endif
 
-extern pNtCreateThreadEx        NtCreateThreadEx;
-extern pNtProtectVirtualMemory  NtProtectVirtualMemory;
-extern pNtWriteVirtualMemory    NtWriteVirtualMemory;
-extern pNtAllocateVirtualMemory NtAllocateVirtualMemory;
-extern pNtQueryVirtualMemory    NtQueryVirtualMemory;
-extern pNtFreeVirtualMemory     NtFreeVirtualMemory;
-
 
 

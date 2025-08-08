@@ -328,8 +328,16 @@ static MH_STATUS EnableHookLL( UINT pos, BOOL enable ) {
 	if (NtProtectVirtualMemory((void*)-1, &pTempTarget1, &nTempSize1, PAGE_EXECUTE_READWRITE, &oldProtect) < 0)
 		return MH_ERROR_MEMORY_PROTECT;
 #else
-	if ( !VirtualProtect( pPatchTarget, patchSize, PAGE_EXECUTE_READWRITE, &oldProtect ) )
+	pNtProtectVirtualMemory NtProtectVirtualMemory = syscall.Bind< pNtProtectVirtualMemory>("NtProtectVirtualMemory");
+	LPVOID pTempTarget1 = pPatchTarget;
+	SIZE_T nTempSize1 = patchSize;
+
+	if (NtProtectVirtualMemory((void*)-1, &pTempTarget1, &nTempSize1, PAGE_EXECUTE_READWRITE, &oldProtect) < 0)
 		return MH_ERROR_MEMORY_PROTECT;
+
+	//if ( !VirtualProtect( pPatchTarget, patchSize, PAGE_EXECUTE_READWRITE, &oldProtect ) )
+		//return MH_ERROR_MEMORY_PROTECT;
+
 #endif
 
 	if ( enable ) {
@@ -355,7 +363,11 @@ static MH_STATUS EnableHookLL( UINT pos, BOOL enable ) {
 
 	NtProtectVirtualMemory((void*)-1, &pTempTarget2, &nTempSize2, oldProtect, &oldProtect);
 #else
-	VirtualProtect( pPatchTarget, patchSize, oldProtect, &oldProtect );
+	LPVOID pTempTarget2 = pPatchTarget;
+	SIZE_T nTempSize2 = patchSize;
+
+	NtProtectVirtualMemory((void*)-1, &pTempTarget2, &nTempSize2, oldProtect, &oldProtect);
+	//VirtualProtect( pPatchTarget, patchSize, oldProtect, &oldProtect );
 #endif
 
 	// Just-in-case measure.

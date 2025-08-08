@@ -146,6 +146,12 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="dependencies\imgui\imgui.cpp" />
+    <ClCompile Include="dependencies\imgui\imgui_demo.cpp" />
+    <ClCompile Include="dependencies\imgui\imgui_draw.cpp" />
+    <ClCompile Include="dependencies\imgui\imgui_impl_dx11.cpp" />
+    <ClCompile Include="dependencies\imgui\imgui_impl_win32.cpp" />
+    <ClCompile Include="dependencies\imgui\imgui_widgets.cpp" />
     <ClCompile Include="dependencies\minhook\MinHook\buffer.cpp" />
     <ClCompile Include="dependencies\minhook\MinHook\hde\hde32.c" />
     <ClCompile Include="dependencies\minhook\MinHook\hde\hde64.c" />
@@ -153,16 +159,27 @@
     <ClCompile Include="dependencies\minhook\MinHook\trampoline.cpp" />
     <ClCompile Include="src\dllmain.cpp" />
     <ClCompile Include="src\entry.cpp" />
+    <ClCompile Include="src\enviroment\drawing.cpp" />
     <ClCompile Include="src\enviroment\enviroment.cpp" />
     <ClCompile Include="src\enviroment\detour.cpp" />
     <ClCompile Include="src\helper\script.cpp" />
     <ClCompile Include="src\lua\hooks.cpp" />
     <ClCompile Include="src\lua\luaengine.cpp" />
+    <ClCompile Include="src\menu\kiero\kiero.cpp" />
+    <ClCompile Include="src\menu\menu.cpp" />
     <ClCompile Include="src\syscalls\disk\read.cpp" />
     <ClCompile Include="src\syscalls\ntapi.cpp" />
     <ClCompile Include="src\syscalls\ntsys\syscall.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="dependencies\imgui\imconfig.h" />
+    <ClInclude Include="dependencies\imgui\imgui.h" />
+    <ClInclude Include="dependencies\imgui\imgui_impl_dx11.h" />
+    <ClInclude Include="dependencies\imgui\imgui_impl_win32.h" />
+    <ClInclude Include="dependencies\imgui\imgui_internal.h" />
+    <ClInclude Include="dependencies\imgui\imstb_rectpack.h" />
+    <ClInclude Include="dependencies\imgui\imstb_textedit.h" />
+    <ClInclude Include="dependencies\imgui\imstb_truetype.h" />
     <ClInclude Include="dependencies\minhook\Hook.h" />
     <ClInclude Include="dependencies\minhook\MinHook\buffer.h" />
     <ClInclude Include="dependencies\minhook\MinHook\hde\hde32.h" />
@@ -173,11 +190,15 @@
     <ClInclude Include="dependencies\minhook\MinHook\MinHook.h" />
     <ClInclude Include="dependencies\minhook\MinHook\trampoline.h" />
     <ClInclude Include="src\entry.h" />
+    <ClInclude Include="src\enviroment\drawing.h" />
     <ClInclude Include="src\enviroment\enviroment.h" />
     <ClInclude Include="src\enviroment\detour.h" />
     <ClInclude Include="src\helper\script.h" />
     <ClInclude Include="src\lua\hooks.h" />
     <ClInclude Include="src\lua\luaengine.h" />
+    <ClInclude Include="src\menu\includes.h" />
+    <ClInclude Include="src\menu\kiero\kiero.h" />
+    <ClInclude Include="src\menu\menu.h" />
     <ClInclude Include="src\syscalls\ntapi.h" />
     <ClInclude Include="src\syscalls\disk\read.h" />
     <ClInclude Include="src\syscalls\ntsys\syscall.h" />

@@ -1,3 +1,9 @@
+C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\dependencies\imgui\imgui.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\imgui.obj
+C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\dependencies\imgui\imgui_demo.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\imgui_demo.obj
+C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\dependencies\imgui\imgui_draw.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\imgui_draw.obj
+C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\dependencies\imgui\imgui_impl_dx11.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\imgui_impl_dx11.obj
+C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\dependencies\imgui\imgui_impl_win32.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\imgui_impl_win32.obj
+C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\dependencies\imgui\imgui_widgets.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\imgui_widgets.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\dependencies\minhook\MinHook\buffer.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\buffer.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\dependencies\minhook\MinHook\hde\hde32.c;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\hde32.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\dependencies\minhook\MinHook\hde\hde64.c;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\hde64.obj
@@ -5,11 +11,14 @@ C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\dependencies
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\dependencies\minhook\MinHook\trampoline.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\trampoline.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\dllmain.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\dllmain.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\entry.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\entry.obj
+C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\enviroment\drawing.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\drawing.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\enviroment\enviroment.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\enviroment.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\enviroment\detour.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\detour.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\helper\script.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\script.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\lua\hooks.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\hooks.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\lua\luaengine.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\luaengine.obj
+C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\menu\kiero\kiero.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\kiero.obj
+C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\menu\menu.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\menu.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\syscalls\disk\read.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\read.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\syscalls\ntapi.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\ntapi.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\syscalls\ntsys\syscall.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\syscall.obj

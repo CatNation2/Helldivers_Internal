@@ -3,6 +3,7 @@
 #include "lua/hooks.h"
 #include "helper/script.h"
 #include "syscalls/ntapi.h"
+#include "menu/menu.h"
 
 #include "../dependencies/minhook/Hook.h"
 
@@ -24,21 +25,9 @@ void console()
 
     std::string script = script::load();
 
-    //stingray::Execute(L, script.c_str());
-    //LARGE_INTEGER systemTime; 
-    NtCreateThreadEx = syscall.Bind<pNtCreateThreadEx>("NtCreateThreadEx");
-    HANDLE hThread;
-    HANDLE hProcess = GetCurrentProcess();
-    NTSTATUS status = NtCreateThreadEx( 
-        &hThread,
-        THREAD_ALL_ACCESS,
-        NULL,
-        hProcess,
-        &test,
-        NULL,
-        0,
-        0, 0, 0,
-        NULL);
+    stingray::Execute(L, script.c_str());
+
+    RenderLoop();
 
     return;
 }
@@ -47,11 +36,12 @@ void entry(const HMODULE instance)
 {
     console();
 
-    
-    std::this_thread::sleep_for(std::chrono::milliseconds(200));
+    while (!(GetAsyncKeyState(VK_INSERT) & 0x8000))
+        std::this_thread::sleep_for(std::chrono::milliseconds(200));
 
 UNLOAD:
     std::cout << "[i] UNLOADED" << std::endl;
+    kiero::shutdown();
     MH_DisableHook(MH_ALL_HOOKS);
     MH_RemoveHook(MH_ALL_HOOKS);
     FreeConsole();

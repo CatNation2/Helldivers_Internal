@@ -2,7 +2,20 @@
 
 int testhook(lua_State* L)
 {
+    std::cout << "test hook called" << std::endl;
     return 0;
+}
+
+void PrintBytes(PBYTE addr)
+{
+    if (addr != nullptr)
+    {
+        for (int i = 0; i < 8; i++)
+        {
+            std::cout << " " << std::hex << static_cast<int>(addr[i]);
+        }
+        std::cout << std::dec << std::endl;
+    }
 }
 
 lua_CFunction detour::HookCFunction(lua_State* L, lua_CFunction target, int hook_ref_index)
@@ -10,7 +23,7 @@ lua_CFunction detour::HookCFunction(lua_State* L, lua_CFunction target, int hook
     HookedFuncInfo* info = new HookedFuncInfo();
     info->ref = hook_ref_index;
     info->name = "testing";
-    void* g_original = nullptr;
+    info->g_original = nullptr;
 
     void* JMPADDR = CreateDetour(info);
     if (!JMPADDR)
@@ -19,29 +32,17 @@ lua_CFunction detour::HookCFunction(lua_State* L, lua_CFunction target, int hook
         return nullptr;
     }
 
-    if (MH_CreateHook((void*)target, &testhook, &g_original) != MH_OK)
+    if (MH_CreateHook((void*)target, JMPADDR, (void**)&info->g_original) != MH_OK)
     {
         std::cout << "[!] MH_CreateHook JMPADDR failed" << std::endl;
         return nullptr;
     }
 
-    DWORD dwProtect;
-    VirtualProtect(target, sizeof(target), PAGE_EXECUTE_READWRITE, &dwProtect);
-
     auto status = MH_EnableHook((void*)target);
     if (status != MH_OK)
-    {
         std::cout << "[!] MH_EnableHook JMPADDR: " << status << std::endl;
-        DWORD oldProtect;
 
-        MEMORY_BASIC_INFORMATION mbi = { 0 };
-        VirtualQuery((LPCVOID)target, &mbi, sizeof(mbi));
-
-        std::cout << "target CFunction PAGE_PROTECT: " << mbi.Protect << std::endl;
-        return nullptr;
-    }
-
-    return (lua_CFunction)g_original;
+    return (lua_CFunction)info->g_original;
 }
 
 int detour::HookDispatcher(lua_State* L, HookedFuncInfo* info)
@@ -53,7 +54,14 @@ int detour::HookDispatcher(lua_State* L, HookedFuncInfo* info)
         stingray::api.pushvalue(L, i);
 
     if (stingray::api.pcall(L, nargs, LUA_MULTRET, 0) != 0)
-        std::cout << "[!] pcall hooked function" << std::endl;
+    {
+        size_t len = 0;
+        const char* err = stingray::api.tostring(L, -1, &len);
+        if (err)
+            std::cout << "Lua Error: " << std::string(err, len) << std::endl;
+    }
+
+    int returns = stingray::api.gettop(L) - nargs;
 
     return stingray::api.gettop(L);
 }

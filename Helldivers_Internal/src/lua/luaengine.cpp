@@ -85,6 +85,7 @@ void stingray::PushClosures(lua_State* L)
 	Register(L, enviroment::Print, "print");
 	Register(L, enviroment::Wait, "wait");
 	Register(L, enviroment::HookFunction, "hook_function");
+	Register(L, draw::ImGui_DrawLine, "ImGui_DrawLine");
 }
 
 void* stingray::GetFunction(const char* procName) 

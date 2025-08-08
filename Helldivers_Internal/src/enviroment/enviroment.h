@@ -2,6 +2,7 @@
 #include "../lua/luaengine.h"
 #include "../lua/hooks.h"
 #include "detour.h"
+#include "drawing.h"
 
 namespace enviroment
 {

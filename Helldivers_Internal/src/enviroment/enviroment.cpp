@@ -24,8 +24,9 @@ int enviroment::HookFunction(lua_State* L)
 	int top = stingray::api.gettop(L);
 	auto original = detour::HookCFunction(L, target, hookref);
 	stingray::api.settop(L, top);
-
+	std::cout << original << std::endl;
 	stingray::api.pushcclosure(L, original, 0);
+
 	return 1;
 }
 
