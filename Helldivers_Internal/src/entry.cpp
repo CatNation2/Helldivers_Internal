@@ -1,3 +1,5 @@
+#include <future>
+
 #include "entry.h"
 #include "lua/luaengine.h"
 #include "lua/hooks.h"
@@ -25,7 +27,10 @@ void console()
 
     std::string script = script::load();
 
-    stingray::Execute(L, script.c_str());
+    std::async(std::launch::async, [L, script]() 
+    {
+        return stingray::Execute(L, script.c_str());
+    });
 
     RenderLoop();
 

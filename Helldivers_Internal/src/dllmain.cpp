@@ -3,35 +3,9 @@
 #include <subauth.h>
 
 #include "entry.h"
+#include "syscalls/ntapi.h"
 
-typedef struct _OBJECT_ATTRIBUTES {
-    ULONG           Length;
-    HANDLE          RootDirectory;
-    PUNICODE_STRING ObjectName;
-    ULONG           Attributes;
-    PVOID           SecurityDescriptor;
-    PVOID           SecurityQualityOfService;
-} OBJECT_ATTRIBUTES, *POBJECT_ATTRIBUTES;
-
-typedef NTSTATUS(NTAPI* NtCreateThreadEx_t)(
-    OUT PHANDLE ThreadHandle,
-    IN ACCESS_MASK DesiredAccess,
-    IN POBJECT_ATTRIBUTES ObjectAttributes OPTIONAL,
-    IN HANDLE ProcessHandle,
-    IN PVOID StartRoutine,
-    IN PVOID Argument OPTIONAL,
-    IN ULONG CreateFlags,
-    IN SIZE_T ZeroBits,
-    IN SIZE_T StackReserve,
-    IN SIZE_T StackCommit,
-    IN PVOID AttributeList OPTIONAL
-    );
-
-
-NtCreateThreadEx_t NtCreateThreadEx = (NtCreateThreadEx_t)GetProcAddress(
-    GetModuleHandle("ntdll.dll"),
-    "NtCreateThreadEx"
-);
+pNtCreateThreadEx NtCreateThreadEx = syscall.Bind<pNtCreateThreadEx>("NtCreateThreadEx");
 
 BOOL APIENTRY DllMain( HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReserved)
 {

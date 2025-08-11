@@ -34,6 +34,8 @@ void stingray::init()
 		bind(api.luaL_ref, "luaL_ref");
 		bind(api.tocfunction, "lua_tocfunction");
 		bind(api.lua_rawgeti, "lua_rawgeti");
+		bind(api.lua_replace, "lua_replace");
+		bind(api.lua_pushinteger, "lua_pushinteger");
 	}
 	catch (const std::exception& error)
 	{
@@ -86,6 +88,8 @@ void stingray::PushClosures(lua_State* L)
 	Register(L, enviroment::Wait, "wait");
 	Register(L, enviroment::HookFunction, "hook_function");
 	Register(L, draw::ImGui_DrawLine, "ImGui_DrawLine");
+	Register(L, draw::ImGui_Button, "ImGui_Button");
+	Register(L, draw::ImGui_Slider, "ImGui_Slider");
 }
 
 void* stingray::GetFunction(const char* procName) 

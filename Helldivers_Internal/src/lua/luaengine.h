@@ -44,6 +44,8 @@ namespace stingray
         using luaL_ref_t          = int(__cdecl*)(lua_State*, int);
         using lua_tocfunction_t   = lua_CFunction(__cdecl*)(lua_State*, int);
 		using lua_rawgeti_t		  = void(__cdecl*)(lua_State* L, int index, int n);
+		using lua_replace_t		  = void(__cdecl*)(lua_State* L, int index);
+		using lua_pushinteger_t = void(__cdecl*)(lua_State* L, int index);
 
 		luaL_newstate_t     new_state = nullptr;
 		luaL_loadstring_t   load_string = nullptr;
@@ -68,6 +70,8 @@ namespace stingray
 		luaL_ref_t          luaL_ref = nullptr;
 		lua_tocfunction_t   tocfunction = nullptr;
 		lua_rawgeti_t		lua_rawgeti = nullptr;
+		lua_replace_t		lua_replace = nullptr;
+		lua_pushinteger_t	lua_pushinteger = nullptr;
 	};
 
 	inline LuaAPI api;
