@@ -1,0 +1,147 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://schemastore.azurewebsites.net/schemas/json/sarif-2.1.0-rtm.5.json",
+  "runs": [
+    {
+      "results": [],
+      "tool": {
+        "driver": {
+          "name": "PREfast",
+          "fullName": "PREfast Code Analysis",
+          "version": "14.41.34120.0",
+          "informationUri": "https://aka.ms/cpp/ca"
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "artifacts": [
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/src/enviroment/enviroment.cpp"
+          },
+          "roles": [
+            "analysisTarget"
+          ],
+          "hashes": {
+            "sha-256": "591f82fbe0f7e11523256e57426015467b75d43dd5d557a2a71fd617b7515ee6"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/src/enviroment/enviroment.h"
+          },
+          "hashes": {
+            "sha-256": "8df7f1019251f9b96abcd9ad6f7bb580f26a328c8d7aa9a807853c0eaee8fc23"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/src/lua/luaengine.h"
+          },
+          "hashes": {
+            "sha-256": "7a9d7d139adfe4f7aea6f2384bae18286524572ca66fc461e1171493578e6ee6"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/luajit/lua.h"
+          },
+          "hashes": {
+            "sha-256": "e2cabb21b7035243c84b99d65c4822a1137f87c8cf110cdafb234ac2c4bbe173"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/luajit/luaconf.h"
+          },
+          "hashes": {
+            "sha-256": "04d18562dee0e2cf1bc711576126872eea56340c500b4325a9c2b33d9ab9bab3"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/luajit/lauxlib.h"
+          },
+          "hashes": {
+            "sha-256": "c6fc85d0c7b21e23fbd83d675f10fef364b45f9814165568f36b1848aa15e4d9"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/src/lua/hooks.h"
+          },
+          "hashes": {
+            "sha-256": "e486f83161b91b3626af4b98fe72cd2c7e6e5b057850c71ea109e8f1d406a760"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/minhook/hook.h"
+          },
+          "hashes": {
+            "sha-256": "e7e065632f2384aa32dce23f59aed0160588feabcd926bc41290df2707abfb6c"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/minhook/minhook/minhook.h"
+          },
+          "hashes": {
+            "sha-256": "5d0d2960abdc0a639e5d05449665900dd6633a1fdcb8c4b3275507abccb08365"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/src/enviroment/detour.h"
+          },
+          "hashes": {
+            "sha-256": "3accca2263304fc6486b55238ef1bb9ed419b88aa0b1946b2ce2999c46e34aba"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/src/enviroment/drawing.h"
+          },
+          "hashes": {
+            "sha-256": "7c84baffcedad116b2b44edbf9b81b55d973284529b244dd6a115d562a3f4fe4"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/imgui/imgui.h"
+          },
+          "hashes": {
+            "sha-256": "c70f8e0c29f53e6cd67f05efb01bad7eb6ba8ecd4f3b3d82563c63e0734007b1"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/imgui/imconfig.h"
+          },
+          "hashes": {
+            "sha-256": "5cccac9cdb768c6d6d4222d41a4f9a6ebb59ac54222a83be9fe1b53d4de92bc4"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/imgui/imgui_impl_win32.h"
+          },
+          "hashes": {
+            "sha-256": "8cb8e2874fca669e2df4b1caa2097c9b238dac27c3190910f77c377d0e786646"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/imgui/imgui_impl_dx11.h"
+          },
+          "hashes": {
+            "sha-256": "3a9d89e1b09fda7b7c3ef546369857dee28ca1f48600cd4bd1669855686c5ea8"
+          }
+        }
+      ]
+    }
+  ]
+}

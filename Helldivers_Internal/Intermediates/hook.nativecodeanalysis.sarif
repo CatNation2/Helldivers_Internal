@@ -1,0 +1,83 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://schemastore.azurewebsites.net/schemas/json/sarif-2.1.0-rtm.5.json",
+  "runs": [
+    {
+      "results": [],
+      "tool": {
+        "driver": {
+          "name": "PREfast",
+          "fullName": "PREfast Code Analysis",
+          "version": "14.41.34120.0",
+          "informationUri": "https://aka.ms/cpp/ca"
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "artifacts": [
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/minhook/minhook/hook.cpp"
+          },
+          "roles": [
+            "analysisTarget"
+          ],
+          "hashes": {
+            "sha-256": "1f7798c2bf433f2c64ca3a0eb8a67be9be66f99077d0eca00525b993c3d82043"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/minhook/minhook/minhook.h"
+          },
+          "hashes": {
+            "sha-256": "5d0d2960abdc0a639e5d05449665900dd6633a1fdcb8c4b3275507abccb08365"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/minhook/minhook/buffer.h"
+          },
+          "hashes": {
+            "sha-256": "f4739cc02ec47f91974025bbc6a9a7a5213092b6705a3f2f75fa91ef6383b2a8"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/src/syscalls/ntapi.h"
+          },
+          "hashes": {
+            "sha-256": "4ef4ade42164fb40e54e71169ae314a1ddb24811441e48b45799ee7c8928156d"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/src/syscalls/ntsys/syscall.h"
+          },
+          "hashes": {
+            "sha-256": "6d562619c27dd3869482ebdbb20df1944c732b10957627acb9fdacd3b2c8880a"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/src/syscalls/disk/read.h"
+          },
+          "hashes": {
+            "sha-256": "2583b9534fb9661e0e5d30a7f8bc9c71df0f53cbac6e607a07a06f54b08b6bc2"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/minhook/minhook/trampoline.h"
+          },
+          "hashes": {
+            "sha-256": "a91f53181a573e96bead6fa3424bdc2f43381ce3f34b1295ec620c33c4f022e3"
+          }
+        }
+      ]
+    }
+  ]
+}

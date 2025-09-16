@@ -6,7 +6,6 @@ std::string script::load()
 	std::string scriptName = "debug.lua";
 
 	path = (path + "\\" + scriptName);
-	std::cout << path << std::endl;
 
 	std::ifstream inputFile(path);
 	if (!inputFile.is_open())

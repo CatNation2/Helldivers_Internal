@@ -8,26 +8,17 @@ int enviroment::HookFunction(lua_State* L)
 		std::cout << "[!] argument 1 must be a C function" << std::endl;
 		return -1;
 	}
+	std::cout << target << std::endl;
 
-	if (stingray::api.gettype(L, 2) != LUA_TFUNCTION)
-	{
-		std::cout << "[!] argument 2 must be a lua function" << std::endl;
-		return -1;
-	}
+	return 0;
+}
 
-	stingray::api.pushvalue(L, 2);
-	int hookref = stingray::api.luaL_ref(L, LUA_REGISTRYINDEX);
+int enviroment::GetUnitAddr(lua_State* L)
+{
+	void* unit = stingray::api.lua_topointer(L, 1);
+	std::cout << "unit is stored at: 0x" << unit << std::endl;
 
-	std::cout << "Target CFunction: " << target << std::endl;
-	std::cout << "Lua hook ref id: " << hookref << std::endl;
-	
-	int top = stingray::api.gettop(L);
-	auto original = detour::HookCFunction(L, target, hookref);
-	stingray::api.settop(L, top);
-	std::cout << original << std::endl;
-	stingray::api.pushcclosure(L, original, 0);
-
-	return 1;
+	return 0;
 }
 
 int enviroment::Wait(lua_State* L)
@@ -61,5 +52,23 @@ int enviroment::Print(lua_State* L)
 			std::cout << "\t";
 	}
 	std::cout << std::endl;
+	return 0;
+}
+
+int enviroment::MoveMouse(lua_State* L)
+{
+	int x = stingray::api.tonumber(L, 1);
+	int y = stingray::api.tonumber(L, 2);
+
+	// Only when RMB is held and position is different
+	if ((GetAsyncKeyState(VK_RBUTTON) & 0x8000))
+	{
+		POINT current;
+		GetCursorPos(&current);
+		if (current.x != x || current.y != y)
+		{
+			SetCursorPos(x, y);
+		}
+	}
 	return 0;
 }

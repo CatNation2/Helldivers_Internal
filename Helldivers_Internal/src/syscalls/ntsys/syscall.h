@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include <Windows.h>
+#include <exception>
 
 #include "../disk/read.h"
 

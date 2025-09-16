@@ -1,0 +1,309 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://schemastore.azurewebsites.net/schemas/json/sarif-2.1.0-rtm.5.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "ruleId": "C6387",
+          "message": {
+            "text": "'pBackBuffer' could be '0':  this does not adhere to the specification for the function 'ID3D11Device::CreateRenderTargetView'. See line 0 for an earlier location where this can occur"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/src/menu/menu.cpp"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 4,
+                  "endLine": 42,
+                  "endColumn": 56
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "hkPresent",
+                  "decoratedName": "?hkPresent@@YAJPEAUIDXGISwapChain@@II@Z",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/src/menu/menu.cpp"
+                          },
+                          "region": {
+                            "startLine": 32,
+                            "startColumn": 6
+                          }
+                        }
+                      },
+                      "importance": "unimportant"
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/src/menu/menu.cpp"
+                          },
+                          "region": {
+                            "startLine": 34,
+                            "startColumn": 7
+                          }
+                        }
+                      },
+                      "importance": "unimportant"
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/src/menu/menu.cpp"
+                          },
+                          "region": {
+                            "startLine": 36,
+                            "startColumn": 32
+                          }
+                        }
+                      },
+                      "importance": "unimportant"
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/src/menu/menu.cpp"
+                          },
+                          "region": {
+                            "startLine": 37,
+                            "startColumn": 25
+                          }
+                        }
+                      },
+                      "importance": "unimportant"
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/src/menu/menu.cpp"
+                          },
+                          "region": {
+                            "startLine": 38,
+                            "startColumn": 23
+                          }
+                        }
+                      },
+                      "importance": "unimportant"
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/src/menu/menu.cpp"
+                          },
+                          "region": {
+                            "startLine": 39,
+                            "startColumn": 11
+                          }
+                        }
+                      },
+                      "importance": "unimportant"
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/src/menu/menu.cpp"
+                          },
+                          "region": {
+                            "startLine": 40,
+                            "startColumn": 21
+                          }
+                        }
+                      },
+                      "importance": "unimportant"
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/src/menu/menu.cpp"
+                          },
+                          "region": {
+                            "startLine": 41,
+                            "startColumn": 25
+                          }
+                        },
+                        "message": {
+                          "text": "'pBackBuffer' may be NULL"
+                        }
+                      },
+                      "kinds": [
+                        "declaration"
+                      ],
+                      "importance": "essential"
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/src/menu/menu.cpp"
+                          },
+                          "region": {
+                            "startLine": 42,
+                            "startColumn": 35
+                          }
+                        },
+                        "message": {
+                          "text": "'pBackBuffer' should not be NULL, because this is not consistent with the SAL annotation on 'ID3D11Device::CreateRenderTargetView'"
+                        }
+                      },
+                      "kinds": [
+                        "usage"
+                      ],
+                      "importance": "essential"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "PREfast",
+          "fullName": "PREfast Code Analysis",
+          "version": "14.41.34120.0",
+          "informationUri": "https://aka.ms/cpp/ca"
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "artifacts": [
+        {
+          "location": {
+            "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/src/menu/menu.cpp"
+          },
+          "roles": [
+            "analysisTarget",
+            "resultFile"
+          ],
+          "hashes": {
+            "sha-256": "23a4a5102bdc125944d6d86816047a79d44eb394d50a1533ef5c0ca09e39ec7e"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/src/menu/menu.h"
+          },
+          "hashes": {
+            "sha-256": "32bba2f6af52f1c2c17888c20055a2cbc782f5d3e4b966e5f6234f9479646e1d"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/src/menu/includes.h"
+          },
+          "hashes": {
+            "sha-256": "25fe67712a6d260da8e2aef2ff04f1562250378e4de1597e6c1565d9321f2c50"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/src/menu/kiero/kiero.h"
+          },
+          "hashes": {
+            "sha-256": "201a604399458f9f3a82ccb55fce329f49e8fdc0eb08188a0f0917fd99edf662"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/imgui/imgui.h"
+          },
+          "hashes": {
+            "sha-256": "c70f8e0c29f53e6cd67f05efb01bad7eb6ba8ecd4f3b3d82563c63e0734007b1"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/imgui/imconfig.h"
+          },
+          "hashes": {
+            "sha-256": "5cccac9cdb768c6d6d4222d41a4f9a6ebb59ac54222a83be9fe1b53d4de92bc4"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/imgui/imgui_impl_win32.h"
+          },
+          "hashes": {
+            "sha-256": "8cb8e2874fca669e2df4b1caa2097c9b238dac27c3190910f77c377d0e786646"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/imgui/imgui_impl_dx11.h"
+          },
+          "hashes": {
+            "sha-256": "3a9d89e1b09fda7b7c3ef546369857dee28ca1f48600cd4bd1669855686c5ea8"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/src/enviroment/drawing.h"
+          },
+          "hashes": {
+            "sha-256": "7c84baffcedad116b2b44edbf9b81b55d973284529b244dd6a115d562a3f4fe4"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/src/lua/luaengine.h"
+          },
+          "hashes": {
+            "sha-256": "7a9d7d139adfe4f7aea6f2384bae18286524572ca66fc461e1171493578e6ee6"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/luajit/lua.h"
+          },
+          "hashes": {
+            "sha-256": "e2cabb21b7035243c84b99d65c4822a1137f87c8cf110cdafb234ac2c4bbe173"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/luajit/luaconf.h"
+          },
+          "hashes": {
+            "sha-256": "04d18562dee0e2cf1bc711576126872eea56340c500b4325a9c2b33d9ab9bab3"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/luajit/lauxlib.h"
+          },
+          "hashes": {
+            "sha-256": "c6fc85d0c7b21e23fbd83d675f10fef364b45f9814165568f36b1848aa15e4d9"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -36,6 +36,8 @@ void stingray::init()
 		bind(api.lua_rawgeti, "lua_rawgeti");
 		bind(api.lua_replace, "lua_replace");
 		bind(api.lua_pushinteger, "lua_pushinteger");
+		bind(api.lua_topointer, "lua_topointer");
+		bind(api.lua_touserdata, "lua_touserdata");
 	}
 	catch (const std::exception& error)
 	{
@@ -45,7 +47,6 @@ void stingray::init()
 
 	Initialized = true;
 }
-
 
 void stingray::Execute(lua_State* L, const char* script)
 {
@@ -72,10 +73,11 @@ void stingray::Execute(lua_State* L, const char* script)
 			std::cout << "Lua Error: " << std::string(err, len) << std::endl;
 		else
 			std::cout << "pcall failed (unknown error)" << std::endl;
-		
+
 		pop(lThread, 1);
 	}
 }
+
 void stingray::Register(lua_State* L, lua_CFunction cFunction, const char* name)
 {
 	api.pushcclosure(L, cFunction, 0);
@@ -90,6 +92,11 @@ void stingray::PushClosures(lua_State* L)
 	Register(L, draw::ImGui_DrawLine, "ImGui_DrawLine");
 	Register(L, draw::ImGui_Button, "ImGui_Button");
 	Register(L, draw::ImGui_Slider, "ImGui_Slider");
+	Register(L, draw::ImGui_DrawCircle, "ImGui_DrawCircle");
+	Register(L, draw::ClearShapes, "clear_shapes");
+	Register(L, draw::ImGui_Text, "ImGui_Text");
+	Register(L, enviroment::MoveMouse, "MoveMouse");
+	Register(L, enviroment::GetUnitAddr, "GetUnitAddr");
 }
 
 void* stingray::GetFunction(const char* procName) 

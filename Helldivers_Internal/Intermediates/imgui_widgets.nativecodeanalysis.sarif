@@ -1,0 +1,359 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://schemastore.azurewebsites.net/schemas/json/sarif-2.1.0-rtm.5.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "ruleId": "C6031",
+          "message": {
+            "text": "Return value ignored: 'sscanf'."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/dependencies/imgui/imgui_widgets.cpp"
+                },
+                "region": {
+                  "startLine": 1838,
+                  "startColumn": 9,
+                  "endLine": 1838,
+                  "endColumn": 29
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "ImGui::DataTypeApplyOpFromText",
+                  "decoratedName": "?DataTypeApplyOpFromText@ImGui@@YA_NPEBD0HPEAX0@Z",
+                  "kind": "function"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "C6031",
+          "message": {
+            "text": "Return value ignored: 'sscanf'."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/dependencies/imgui/imgui_widgets.cpp"
+                },
+                "region": {
+                  "startLine": 1844,
+                  "startColumn": 9,
+                  "endLine": 1844,
+                  "endColumn": 30
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "ImGui::DataTypeApplyOpFromText",
+                  "decoratedName": "?DataTypeApplyOpFromText@ImGui@@YA_NPEBD0HPEAX0@Z",
+                  "kind": "function"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "C6031",
+          "message": {
+            "text": "Return value ignored: 'sscanf'."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/dependencies/imgui/imgui_widgets.cpp"
+                },
+                "region": {
+                  "startLine": 4304,
+                  "startColumn": 17,
+                  "endLine": 4304,
+                  "endColumn": 132
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "ImGui::ColorEdit4",
+                  "decoratedName": "?ColorEdit4@ImGui@@YA_NPEBDQEAMH@Z",
+                  "kind": "function"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "C6031",
+          "message": {
+            "text": "Return value ignored: 'sscanf'."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/dependencies/imgui/imgui_widgets.cpp"
+                },
+                "region": {
+                  "startLine": 4306,
+                  "startColumn": 17,
+                  "endLine": 4306,
+                  "endColumn": 106
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "ImGui::ColorEdit4",
+                  "decoratedName": "?ColorEdit4@ImGui@@YA_NPEBDQEAMH@Z",
+                  "kind": "function"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "C6011",
+          "message": {
+            "text": "Dereferencing NULL pointer 'window'. See line 6046 for an earlier location where this can occur"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/dependencies/imgui/imgui_widgets.cpp"
+                },
+                "region": {
+                  "startLine": 6071,
+                  "startColumn": 5
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "ImGui::EndMenuBar",
+                  "decoratedName": "?EndMenuBar@ImGui@@YAXXZ",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/dependencies/imgui/imgui_widgets.cpp"
+                          },
+                          "region": {
+                            "startLine": 6045,
+                            "startColumn": 18
+                          }
+                        }
+                      },
+                      "importance": "unimportant"
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/dependencies/imgui/imgui_widgets.cpp"
+                          },
+                          "region": {
+                            "startLine": 6046,
+                            "startColumn": 15
+                          }
+                        }
+                      },
+                      "importance": "unimportant"
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/dependencies/imgui/imgui_widgets.cpp"
+                          },
+                          "region": {
+                            "startLine": 6048,
+                            "startColumn": 19
+                          }
+                        }
+                      },
+                      "importance": "unimportant"
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/dependencies/imgui/imgui_widgets.cpp"
+                          },
+                          "region": {
+                            "startLine": 6051,
+                            "startColumn": 109
+                          }
+                        }
+                      },
+                      "importance": "unimportant"
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/dependencies/imgui/imgui_widgets.cpp"
+                          },
+                          "region": {
+                            "startLine": 6053,
+                            "startColumn": 22
+                          }
+                        }
+                      },
+                      "importance": "unimportant"
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/dependencies/imgui/imgui_widgets.cpp"
+                          },
+                          "region": {
+                            "startLine": 6054,
+                            "startColumn": 49
+                          }
+                        }
+                      },
+                      "importance": "unimportant"
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/dependencies/imgui/imgui_widgets.cpp"
+                          },
+                          "region": {
+                            "startLine": 6056,
+                            "startColumn": 129
+                          }
+                        },
+                        "message": {
+                          "text": "'window' may be NULL (Skip this branch)"
+                        }
+                      },
+                      "kinds": [
+                        "branch"
+                      ]
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/dependencies/imgui/imgui_widgets.cpp"
+                          },
+                          "region": {
+                            "startLine": 6071,
+                            "startColumn": 5
+                          }
+                        },
+                        "message": {
+                          "text": "Skip this loop, (assume '<branch condition>' is false)"
+                        }
+                      },
+                      "kinds": [
+                        "branch"
+                      ]
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/dependencies/imgui/imgui_widgets.cpp"
+                          },
+                          "region": {
+                            "startLine": 6071,
+                            "startColumn": 5
+                          }
+                        },
+                        "message": {
+                          "text": "'window' is dereferenced, but may still be NULL"
+                        }
+                      },
+                      "kinds": [
+                        "usage"
+                      ],
+                      "importance": "essential"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "PREfast",
+          "fullName": "PREfast Code Analysis",
+          "version": "14.41.34120.0",
+          "informationUri": "https://aka.ms/cpp/ca"
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "artifacts": [
+        {
+          "location": {
+            "uri": "file:///C:/Users/codak/source/repos/Helldivers_Internal/Helldivers_Internal/dependencies/imgui/imgui_widgets.cpp"
+          },
+          "roles": [
+            "analysisTarget",
+            "resultFile"
+          ],
+          "hashes": {
+            "sha-256": "26073913009bfe92e3823ec0928fe03e7299eab099db5f35b4ab003097ab2939"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/imgui/imgui.h"
+          },
+          "hashes": {
+            "sha-256": "c70f8e0c29f53e6cd67f05efb01bad7eb6ba8ecd4f3b3d82563c63e0734007b1"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/imgui/imconfig.h"
+          },
+          "hashes": {
+            "sha-256": "5cccac9cdb768c6d6d4222d41a4f9a6ebb59ac54222a83be9fe1b53d4de92bc4"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/imgui/imgui_internal.h"
+          },
+          "hashes": {
+            "sha-256": "207a9b5eec92cbecf613058d78e787e056c0ecc95c8f76542212b2ed0a880c77"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/dependencies/imgui/imstb_textedit.h"
+          },
+          "hashes": {
+            "sha-256": "a583359690fe9acca4158192a520b9c148f1d503c94266f194860da9562e2d70"
+          }
+        }
+      ]
+    }
+  ]
+}

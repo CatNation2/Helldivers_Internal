@@ -1,0 +1,59 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://schemastore.azurewebsites.net/schemas/json/sarif-2.1.0-rtm.5.json",
+  "runs": [
+    {
+      "results": [],
+      "tool": {
+        "driver": {
+          "name": "PREfast",
+          "fullName": "PREfast Code Analysis",
+          "version": "14.41.34120.0",
+          "informationUri": "https://aka.ms/cpp/ca"
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "artifacts": [
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/src/syscalls/ntapi.cpp"
+          },
+          "roles": [
+            "analysisTarget"
+          ],
+          "hashes": {
+            "sha-256": "705c2eac3a63095be463c238c5abbb4543c7e9e877810b4f42c0ceb1616cd6ed"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/src/syscalls/ntapi.h"
+          },
+          "hashes": {
+            "sha-256": "4ef4ade42164fb40e54e71169ae314a1ddb24811441e48b45799ee7c8928156d"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/src/syscalls/ntsys/syscall.h"
+          },
+          "hashes": {
+            "sha-256": "6d562619c27dd3869482ebdbb20df1944c732b10957627acb9fdacd3b2c8880a"
+          }
+        },
+        {
+          "location": {
+            "uri": "file:///c:/users/codak/source/repos/helldivers_internal/helldivers_internal/src/syscalls/disk/read.h"
+          },
+          "hashes": {
+            "sha-256": "2583b9534fb9661e0e5d30a7f8bc9c71df0f53cbac6e607a07a06f54b08b6bc2"
+          }
+        }
+      ]
+    }
+  ]
+}

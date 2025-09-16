@@ -58,7 +58,6 @@ HRESULT __stdcall hkPresent(IDXGISwapChain* pSwapChain, UINT SyncInterval, UINT 
 	ImGui::SetNextWindowPos(ImVec2(0, 0));
 	ImGui::SetNextWindowSize(displaySize);
 
-	//overlay loop
 	ImGui::Begin("Overlay",
 		nullptr,
 		ImGuiWindowFlags_NoBackground |
@@ -68,16 +67,15 @@ HRESULT __stdcall hkPresent(IDXGISwapChain* pSwapChain, UINT SyncInterval, UINT 
 		ImGuiWindowFlags_NoTitleBar |
 		ImGuiWindowFlags_NoInputs
 	);
-	draw::Lines();
+	//overlay loop
+	draw::Shapes();
 	//end
 	ImGui::End();
-	
-	//gui render loop
 	ImGui::Begin("Helldivers 2 internal @CODAK");
+	//gui render loop
 	draw::GuiElements();
 	//end
 	ImGui::End();
-
 
 	ImGui::Render();
 

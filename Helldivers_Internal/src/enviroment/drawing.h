@@ -1,5 +1,6 @@
 #pragma once
 #include <vector>
+#include <string>
 
 #include "../lua/luaengine.h"
 #include "../../dependencies/imgui/imgui.h"
@@ -8,14 +9,78 @@
 
 namespace draw
 {
-	struct line
+	class shape
 	{
-		ImVec2 start	= ImVec2(0.0f, 0.0f);
-		ImVec2 end		= ImVec2(0.0f, 0.0f);
-		
-		ImVec4 color = ImVec4(0.0f, 0.0f, 0.0f, 0.0f); 
-		
+	public:
+		ImDrawList* drawList = { 0 };
+
+		ImVec2 cursor	= ImVec2(0.0f, 0.0f);
+		ImVec2 position = ImVec2(0.0f, 0.0f);
+
 		float thickness = 0.0f;
+
+		ImU32 color;
+
+		virtual void DrawShape() = 0;
+	};
+
+	struct line : shape
+	{
+		ImVec2 positionEnd		= ImVec2(0.0f, 0.0f);
+
+		void DrawShape() override
+		{
+			drawList = ImGui::GetWindowDrawList();
+			cursor = ImGui::GetCursorScreenPos();
+
+			ImVec2 start = {
+				cursor.x + position.x,
+				cursor.y + position.y
+			};
+			ImVec2 end = {
+				cursor.x + positionEnd.x,
+				cursor.y + positionEnd.y
+			};
+
+			drawList->AddLine(start, end, IM_COL32(255, 0, 0, 255), 3.0f);
+		}
+	};
+
+	struct circle : shape
+	{
+		float radius = 0.0f; 
+		ImVec2 center = ImVec2(0.0f, 0.0f);
+		int segments = 32;
+
+		void DrawShape() override 
+		{
+			drawList = ImGui::GetWindowDrawList();
+			cursor = ImGui::GetCursorScreenPos();
+
+			center.x = cursor.x + position.x;
+			center.y = cursor.y + position.y;
+
+			color = IM_COL32(255, 0, 0, 255);
+
+			drawList->AddCircleFilled(center, radius, color, segments);
+		}
+
+
+	};
+
+	struct text : shape
+	{
+		std::string text;
+
+		void DrawShape() override
+		{
+			drawList = ImGui::GetWindowDrawList();
+			cursor = ImGui::GetCursorScreenPos();
+
+			color = IM_COL32(255, 255, 255, 255); // white
+
+			drawList->AddText(position, color, text.c_str());
+		}
 	};
 
 	class GUI
@@ -71,12 +136,17 @@ namespace draw
 	};
 
 	inline std::vector<line> lines;
+	inline std::vector<std::unique_ptr<shape>> shapes;
 	inline std::vector<std::unique_ptr<GUI>> elements;
 
+	int ImGui_Text(lua_State* L);
 	int ImGui_DrawLine(lua_State* L);
+	int ImGui_DrawCircle(lua_State* L);
+	int ClearShapes(lua_State* L);
+
 	int ImGui_Button(lua_State* L);
 	int ImGui_Slider(lua_State* L);
 	
-	void Lines();
+	void Shapes();
 	void GuiElements();
 }

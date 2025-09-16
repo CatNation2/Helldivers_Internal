@@ -18,6 +18,8 @@ namespace stingray
 	void Execute(lua_State* L, const char* script);
 	void Register(lua_State* L, lua_CFunction cFunction, const char* name);
 	void PushClosures(lua_State* L);
+
+	inline lua_State* currentThread;
 	
 	struct LuaAPI
 	{
@@ -45,7 +47,9 @@ namespace stingray
         using lua_tocfunction_t   = lua_CFunction(__cdecl*)(lua_State*, int);
 		using lua_rawgeti_t		  = void(__cdecl*)(lua_State* L, int index, int n);
 		using lua_replace_t		  = void(__cdecl*)(lua_State* L, int index);
-		using lua_pushinteger_t = void(__cdecl*)(lua_State* L, int index);
+		using lua_pushinteger_t	  = void(__cdecl*)(lua_State* L, int index);
+		using lua_topointer_t	  = void*(__cdecl*)(lua_State*, int);
+		using lua_touserdata_t	  = void*(__cdecl*)(lua_State*, int);
 
 		luaL_newstate_t     new_state = nullptr;
 		luaL_loadstring_t   load_string = nullptr;
@@ -72,6 +76,8 @@ namespace stingray
 		lua_rawgeti_t		lua_rawgeti = nullptr;
 		lua_replace_t		lua_replace = nullptr;
 		lua_pushinteger_t	lua_pushinteger = nullptr;
+		lua_topointer_t		lua_topointer = nullptr;
+		lua_touserdata_t	lua_touserdata = nullptr;
 	};
 
 	inline LuaAPI api;

@@ -2,20 +2,52 @@
 
 int draw::ImGui_DrawLine(lua_State* L)
 {
-	line* input = new line();
+	auto input = std::make_unique<line>();
 
 	int nargs = stingray::api.gettop(L);
 	if (nargs < 4)	
 		std::cout << "[!] ImGui_DrawLine not enough arguments" << std::endl;
 
-	input->start.x	= (float)stingray::api.tonumber(L, 1);
-	input->start.y	= (float)stingray::api.tonumber(L, 2);
-	input->end.x	= (float)stingray::api.tonumber(L, 3);
-	input->end.y	= (float)stingray::api.tonumber(L, 4);
+	input->position.x			= (float)stingray::api.tonumber(L, 1);
+	input->position.y			= (float)stingray::api.tonumber(L, 2);
+	input->positionEnd.x		= (float)stingray::api.tonumber(L, 3);
+	input->positionEnd.y		= (float)stingray::api.tonumber(L, 4);
 
-	lines.push_back(*input);
-	delete input;
-	return 1;
+	shapes.push_back(std::move(input));
+
+	return 0;
+}
+
+int draw::ImGui_DrawCircle(lua_State* L)
+{
+	auto input = std::make_unique<circle>();
+
+	input->position.x	= (float)stingray::api.tonumber(L, 1);
+	input->position.y	= (float)stingray::api.tonumber(L, 2);
+	input->radius		= (float)stingray::api.tonumber(L, 3);
+
+	shapes.push_back(std::move(input));
+
+	return 0;
+}
+
+int draw::ImGui_Text(lua_State* L)
+{
+	auto input = std::make_unique<text>();
+
+	input->position.x = (float)stingray::api.tonumber(L, 1);
+	input->position.y = (float)stingray::api.tonumber(L, 2);
+	input->text = (std::string)stingray::api.tostring(L, 3, nullptr);
+
+	shapes.push_back(std::move(input));
+
+	return 0;
+}
+
+int draw::ClearShapes(lua_State* L)
+{
+	shapes.clear();
+	return 0; 
 }
 
 int draw::ImGui_Button(lua_State* L)
@@ -58,23 +90,11 @@ int draw::ImGui_Slider(lua_State* L)
 	return 0;
 }
 
-void draw::Lines()
+void draw::Shapes()
 {
-	ImDrawList* drawList = ImGui::GetWindowDrawList();
-	ImVec2 cursorPos = ImGui::GetCursorScreenPos();
-
-	for (const line& data : lines)
+	for (auto& shapeElement : shapes)
 	{
-		ImVec2 start = { 
-			cursorPos.x + data.start.x,
-			cursorPos.y + data.start.y 
-		};
-		ImVec2 end = {
-			cursorPos.x + data.end.x,
-			cursorPos.y + data.end.y
-		};
-
-		drawList->AddLine(start, end, IM_COL32(255, 0, 0, 255), 3.0f);
+		shapeElement->DrawShape();
 	}
 }
 

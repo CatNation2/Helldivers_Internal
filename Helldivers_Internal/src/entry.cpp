@@ -9,29 +9,24 @@
 
 #include "../dependencies/minhook/Hook.h"
 
-void test()
-{
-    std::cout << "testing" << std::endl;
-}
 void console()
 {
     AllocConsole();
     FILE* f;
     freopen_s(&f, "CONOUT$", "w", stdout);
     freopen_s(&f, "CONIN$", "r", stdin);
-    std::cout << "[+] INJECTED\n" << std::endl;
+    std::cout << "[+] INJECTED" << std::endl;
 
     hooks::EnableHooks();
 
     lua_State* L = hooks::get_game_state();
-
     std::string script = script::load();
 
-    std::async(std::launch::async, [L, script]() 
+    std::async(std::launch::async, [L, script]() //executes our script asyncronously
     {
         return stingray::Execute(L, script.c_str());
     });
-
+    
     RenderLoop();
 
     return;
