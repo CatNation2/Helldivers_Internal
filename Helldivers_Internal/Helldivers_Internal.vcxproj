@@ -162,7 +162,10 @@
     <ClCompile Include="src\enviroment\drawing.cpp" />
     <ClCompile Include="src\enviroment\enviroment.cpp" />
     <ClCompile Include="src\enviroment\detour.cpp" />
+    <ClCompile Include="src\modules\esp.cpp" />
     <ClCompile Include="src\helper\script.cpp" />
+    <ClCompile Include="src\helper\units.cpp" />
+    <ClCompile Include="src\lua\cAPI.cpp" />
     <ClCompile Include="src\lua\hooks.cpp" />
     <ClCompile Include="src\lua\luaengine.cpp" />
     <ClCompile Include="src\menu\kiero\kiero.cpp" />
@@ -172,6 +175,7 @@
     <ClCompile Include="src\syscalls\ntsys\syscall.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="dependencies\CRC\CRC.h" />
     <ClInclude Include="dependencies\imgui\imconfig.h" />
     <ClInclude Include="dependencies\imgui\imgui.h" />
     <ClInclude Include="dependencies\imgui\imgui_impl_dx11.h" />
@@ -193,7 +197,12 @@
     <ClInclude Include="src\enviroment\drawing.h" />
     <ClInclude Include="src\enviroment\enviroment.h" />
     <ClInclude Include="src\enviroment\detour.h" />
+    <ClInclude Include="src\helper\offsets.h" />
+    <ClInclude Include="src\modules\esp.h" />
+    <ClInclude Include="src\helper\math_types.h" />
     <ClInclude Include="src\helper\script.h" />
+    <ClInclude Include="src\helper\units.h" />
+    <ClInclude Include="src\lua\cAPI.h" />
     <ClInclude Include="src\lua\hooks.h" />
     <ClInclude Include="src\lua\luaengine.h" />
     <ClInclude Include="src\menu\includes.h" />

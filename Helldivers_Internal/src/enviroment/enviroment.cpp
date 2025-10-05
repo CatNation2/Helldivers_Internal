@@ -72,3 +72,59 @@ int enviroment::MoveMouse(lua_State* L)
 	}
 	return 0;
 }
+
+int enviroment::NameHashToID(lua_State* L)
+{
+	size_t len;
+	const char* nameHash = stingray::api.tostring(L, 1, &len);
+	
+	uint32_t id = CRC::Calculate(nameHash, len, CRC::CRC_32());
+
+	stingray::api.lua_pushinteger(L, id); //push return 
+
+	return 1;
+}
+
+int enviroment::UnitType(lua_State* L)
+{
+	size_t len;
+	const char* nameHash = stingray::api.tostring(L, 1, &len);
+
+	uint32_t id = CRC::Calculate(nameHash, len, CRC::CRC_32());
+
+	auto it = UnitTypeMap.find(id);
+	if (it != UnitTypeMap.end())
+	{
+		stingray::api.lua_pushstring(L, it->second.name);
+	}
+	else
+	{
+		stingray::api.pushnil(L);
+	}
+
+	return 1;
+}
+
+int enviroment::EspRender(lua_State* L)
+{
+	draw::shapes.clear();
+
+	for (void* unit : esp::validUnitList)
+		esp::AddUnitDrawJob(L, unit);
+
+	return 0;
+}
+
+int enviroment::EspGetUnits(lua_State* L)
+{
+	static int accumulator = 0;
+	accumulator += 1;
+
+	if (accumulator > 25)
+	{
+		esp::GetValidUnits(L);
+		accumulator = 0;
+	}
+
+	return 0;
+}

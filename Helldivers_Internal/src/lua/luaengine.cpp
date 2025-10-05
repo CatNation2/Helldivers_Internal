@@ -38,6 +38,15 @@ void stingray::init()
 		bind(api.lua_pushinteger, "lua_pushinteger");
 		bind(api.lua_topointer, "lua_topointer");
 		bind(api.lua_touserdata, "lua_touserdata");
+		bind(api.lua_pushstring, "lua_pushstring");
+		bind(api.lua_objlen, "lua_objlen");
+		bind(api.lua_next, "lua_next");
+		bind(api.pushlightuserdata, "lua_pushlightuserdata");
+		bind(api.lua_toboolean, "lua_toboolean");
+		bind(api.lua_newuserdata, "lua_newuserdata");
+		bind(api.lua_setmetatable, "lua_setmetatable");
+		bind(api.lua_pushnumber, "lua_pushnumber");
+		bind(api.lua_remove, "lua_remove");
 	}
 	catch (const std::exception& error)
 	{
@@ -54,6 +63,7 @@ void stingray::Execute(lua_State* L, const char* script)
 		return;
 
 	lua_State* lThread = api.newthread(L);
+	cLThread = lThread;
 	int threadRef = api.luaL_ref(L, LUA_REGISTRYINDEX);
 
 	stingray::PushClosures(lThread);
@@ -97,6 +107,10 @@ void stingray::PushClosures(lua_State* L)
 	Register(L, draw::ImGui_Text, "ImGui_Text");
 	Register(L, enviroment::MoveMouse, "MoveMouse");
 	Register(L, enviroment::GetUnitAddr, "GetUnitAddr");
+	Register(L, enviroment::NameHashToID, "NameHashToID");
+	Register(L, enviroment::UnitType, "unit_type");
+	Register(L, enviroment::EspRender, "render_esp");
+	Register(L, enviroment::EspGetUnits, "esp_get_units");
 }
 
 void* stingray::GetFunction(const char* procName) 
@@ -110,4 +124,12 @@ void* stingray::GetFunction(const char* procName)
 		throw std::runtime_error(procName);
 
 	return func;
+}
+
+void stingray::Destroy()
+{
+	//script to reset update and render callbacks
+	const char* script = "update = function(dt) end; render = function(dt) end;";
+	api.load_string(cLThread, script);
+	api.pcall(cLThread, 0, 0, 0);
 }

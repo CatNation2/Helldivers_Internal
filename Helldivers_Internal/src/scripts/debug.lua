@@ -11,6 +11,8 @@ local Camera = stingray.Camera
 local IdString64 = Application.IdString64
 local Quaternion = stingray.Quaternion
 local Vector3 = stingray.Vector3
+local IdString64 = stingray.IdString64
+
 --[[
 valid nodes: 
 neck 
@@ -34,7 +36,7 @@ end
 
 local function find_local_camera()
     local units = world:units()
-    GetUnitAddr(units[1])
+    
     return units[1]
 end
 
@@ -73,42 +75,85 @@ local draw_cache = { };
 local unit_cache = { };
 
 local NODE_HEAD = "head"
-local NODE_ROOT = "root"
+local NODE_ROOT = "StingrayEntityRoot"
+local done = false; 
 
-function update(dt)
+find_local_camera()
+
+function oldupdate(dt)
     local cache = draw_cache
-    cache = {} 
+    for i = 1, #cache do cache[i] = nil end -- clear without realloc
     local i = 0
 
-    for _, unit in pairs(world:units()) do
+    for i, unit in ipairs(world:units()) do
         local headPos = GetNodePos(unit, NODE_HEAD)
         local skelePos = GetNodePos(unit, NODE_ROOT)
 
-        if headPos and skelePos then
+        local name_hash = Unit.name_hash(unit)
+        local id = NameHashToID(name_hash)
+        local utype = unit_type(name_hash)
+
+        if headPos and skelePos then 
             local headScreen = position_to_screen(headPos)
             local skeleScreen = position_to_screen(skelePos)
-            
+
             if headScreen and skeleScreen then
-                i = i + 1
-                cache[i] = {
-                    x  = headScreen.x,
-                    y  = headScreen.y,
-                    x2 = skeleScreen.x,
-                    y2 = skeleScreen.y
-                }
+                if Unit.has_animation_state_machine(unit) then
+                    local animation_state = Unit.animation_get_state(unit)
+                    if animation_state ~= 0 and animation_state ~= 26 then
+                        -- fast O(1) check
+                        if not unit_cache[id] then 
+                            unit_cache[id] = true
+                            if utype then
+                                local bones = Unit.bones(unit)
+                                print(tostring(unit) .. " has bones: ") 
+                                --for _, bone in ipairs(bones) do
+                                    --print(bone)
+                                --end
+                                print("++++++++++++++++++++++++++++++++")
+                            end
+                        end
+
+                        i = i + 1
+                        cache[i] = {
+                            x  = headScreen.x,
+                            y  = headScreen.y,
+                            x2 = skeleScreen.x,
+                            y2 = skeleScreen.y,
+                            name = utype or id,
+                            aState = animation_state
+                        }
+                    end
+                end
             end
         end
     end
-
-    draw_cache = cache
 end
-function render(dt)
+
+
+local position_counts = {}
+
+function oldrender(dt)
     if not draw_cache then return end
     clear_shapes()
 
     for _, item in ipairs(draw_cache) do
+        local key = item.x .. "_" .. item.y
+        position_counts[key] = (position_counts[key] or 0) + 1
+        local offset = (position_counts[key]-1) * 15
+
         ImGui_DrawLine(item.x, item.y, item.x2, item.y2)
+        ImGui_Text(item.x, item.y + 10 + offset, tostring(item.name))
+        ImGui_Text(item.x, item.y - 20 - offset, tostring(item.aState))
     end
+end
+
+function update(dt)
+    render_esp()
+end
+
+function render(dt)
+    esp_get_units()
 end
 
 local function draw_test()
@@ -122,11 +167,6 @@ local function draw_test()
         local new_rot = Quaternion.multiply(yaw_delta, current_rot)
         new_rot = Quaternion.multiply(pitch_delta, new_rot)
         Camera.set_local_rotation(camera, camera_unit, new_rot)
-    end)
-
-    ImGui_Button("reset render and update callbacks", function()
-        update = function(dt) end 
-        render = function(dt) end
     end)
 
     ImGui_Slider("slider", 50, 0, 100, function(value)

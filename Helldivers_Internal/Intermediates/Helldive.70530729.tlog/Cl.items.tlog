@@ -14,7 +14,10 @@ C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\entry.cp
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\enviroment\drawing.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\drawing.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\enviroment\enviroment.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\enviroment.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\enviroment\detour.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\detour.obj
+C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\modules\esp.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\esp.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\helper\script.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\script.obj
+C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\helper\units.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\units.obj
+C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\lua\cAPI.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\cAPI.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\lua\hooks.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\hooks.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\lua\luaengine.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\luaengine.obj
 C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\src\menu\kiero\kiero.cpp;C:\Users\codak\source\repos\Helldivers_Internal\Helldivers_Internal\Intermediates\kiero.obj

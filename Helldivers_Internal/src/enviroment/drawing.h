@@ -33,16 +33,8 @@ namespace draw
 			drawList = ImGui::GetWindowDrawList();
 			cursor = ImGui::GetCursorScreenPos();
 
-			ImVec2 start = {
-				cursor.x + position.x,
-				cursor.y + position.y
-			};
-			ImVec2 end = {
-				cursor.x + positionEnd.x,
-				cursor.y + positionEnd.y
-			};
 
-			drawList->AddLine(start, end, IM_COL32(255, 0, 0, 255), 3.0f);
+			drawList->AddLine(position, positionEnd, IM_COL32(255, 0, 0, 255), 1.0f);
 		}
 	};
 
@@ -78,7 +70,7 @@ namespace draw
 			cursor = ImGui::GetCursorScreenPos();
 
 			color = IM_COL32(255, 255, 255, 255); // white
-
+	
 			drawList->AddText(position, color, text.c_str());
 		}
 	};

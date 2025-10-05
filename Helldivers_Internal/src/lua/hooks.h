@@ -8,6 +8,8 @@
 
 namespace hooks
 {
+	using pcall_t = int(__cdecl*)(lua_State*, int, int, int);
+
 	inline lua_State* currentState = nullptr;
 
 	lua_State* get_game_state();
@@ -15,6 +17,6 @@ namespace hooks
 
 	int __cdecl pcall(lua_State* L, int nargs, int nresults, int errfunc);
 
-	inline stingray::LuaAPI::lua_pcall_t pcalloriginal = nullptr;
+	inline pcall_t pcalloriginal = nullptr;
 	inline lua_CFunction CFunctionoriginal = nullptr;
 }

@@ -37,10 +37,20 @@ int draw::ImGui_Text(lua_State* L)
 
 	input->position.x = (float)stingray::api.tonumber(L, 1);
 	input->position.y = (float)stingray::api.tonumber(L, 2);
-	input->text = (std::string)stingray::api.tostring(L, 3, nullptr);
+	
+	if (stingray::api.gettype(L, 3) == LUA_TNUMBER)
+	{
+		double num = stingray::api.tonumber(L, 3);
+		input->text = std::to_string((int)num);
+
+	}
+	else
+	{
+		const char* str = stingray::api.tostring(L, 3, nullptr);
+		input->text = std::string(str ? str : "");
+	}
 
 	shapes.push_back(std::move(input));
-
 	return 0;
 }
 
